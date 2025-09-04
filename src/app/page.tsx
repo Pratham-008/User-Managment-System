@@ -106,37 +106,37 @@ export default function DynamicForm() {
     return;
   };
 
-  // sort by Age 
-  const sortbyAge=()=>{
-    // compare age one by one 
-    const sorted = [...existingUsers].sort((a, b) => (a.age ?? 0) - (b.age ?? 0));
+  // sort by Age
+  const sortbyAge = () => {
+    // compare age one by one
+    const sorted = [...existingUsers].sort(
+      (a, b) => (a.age ?? 0) - (b.age ?? 0)
+    );
     setExistingUsers(sorted);
+  };
 
-  }
-
-  // sort by name 
-  const sortbyName=()=>{
-    // compares name one by one 
+  // sort by name
+  const sortbyName = () => {
+    // compares name one by one
     const sorted = [...existingUsers].sort((a, b) => {
       const nameA = (a.fullName ?? "").toLowerCase();
       const nameB = (b.fullName ?? "").toLowerCase();
       return nameA.localeCompare(nameB);
     });
     setExistingUsers(sorted);
-
-  }
+  };
 
   return (
-    <div>
+    <div className="px-2 sm:px-0">
       {/* Header  */}
       <div className="justify-center pt-2 items-center text-center my-10">
         <h2 className="text-4xl font-bold mb-6">{formConfig.title}</h2>
       </div>
 
       {/* Form  */}
-      <div className="max-w-xl mx-auto p-6 bg-white shadow-lg rounded-lg">
+      <div className="max-w-xl mx-auto p-2 sm:p-6 bg-white shadow-lg rounded-lg">
         <form onSubmit={handleSubmit} className="space-y-4 ">
-          <div className="grid grid-cols-2 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
             {formConfig.fields.map((field) => (
               <div key={field.name} className="flex flex-col">
                 <label className="mb-1 font-medium">{field.label}</label>
@@ -205,8 +205,15 @@ export default function DynamicForm() {
 
       {/* button for sort by age and name       */}
       <div className="justify-center items-center flex gap-5 my-3">
-            <button className="bg-red-400 rounded-lg px-4 py-2" onClick={sortbyAge}>Sort by Age</button>
-            <button className="bg-red-400 rounded-lg px-4 py-2" onClick={sortbyName}>Sort by Name</button>
+        <button className="bg-red-400 rounded-lg px-4 py-2" onClick={sortbyAge}>
+          Sort by Age
+        </button>
+        <button
+          className="bg-red-400 rounded-lg px-4 py-2"
+          onClick={sortbyName}
+        >
+          Sort by Name
+        </button>
       </div>
 
       {/* if no data or no search data  */}
@@ -221,7 +228,7 @@ export default function DynamicForm() {
       {/* Table  */}
       <div>
         {existingUsers.length > 0 && (
-          <table className="w-3/4 mx-auto mb-10 bg-white mt-10 h-64 table-fixed">
+          <table className="w-full sm:w-3/4 mx-auto mb-10 bg-white mt-10 h-64 table-fixed text-xs sm:text-sm">
             <thead>
               <tr>
                 {formConfig.fields
@@ -250,12 +257,12 @@ export default function DynamicForm() {
                         .map((field) => (
                           <td
                             key={field.name}
-                            className="py-2 overflow-auto w-full px-4 border-b border-gray-200 text-sm text-gray-700"
+                            className="py-2 px-2 sm:px-4 border-b border-gray-200 text-gray-700 max-w-[120px] sm:max-w-none truncate"
                           >
                             {e[field.name]}
                           </td>
                         ))}
-                      <td className="py-2 overflow-y-hidden px-4 border-b justify-center font-semibold border-gray-200 text-sm text-gray-700 space-x-4">
+                      <td className="py-2 px-2 sm:px-4 border-b justify-center font-semibold border-gray-200 text-gray-700 space-x-2 sm:space-x-4">
                         <button
                           onClick={() => {
                             const filteredUsers = existingUsers.filter(
@@ -272,7 +279,7 @@ export default function DynamicForm() {
                               JSON.stringify(remainingUsers)
                             );
                           }}
-                          className="bg-purple-500 py-2 px-3 text-white rounded hover:bg-red-600 transition"
+                          className="bg-purple-500 py-1 px-2 sm:py-2 sm:px-3 text-white rounded hover:bg-red-600 transition text-xs sm:text-sm"
                         >
                           Edit
                         </button>
@@ -288,7 +295,7 @@ export default function DynamicForm() {
                             );
                             toast.success("User deleted successfully!");
                           }}
-                          className="bg-red-500 text-white py-2 px-3 font-semibold rounded hover:bg-red-600 transition"
+                          className="bg-red-500 text-white py-1 px-2 sm:py-2 sm:px-3 font-semibold rounded hover:bg-red-600 transition text-xs sm:text-sm"
                         >
                           Delete
                         </button>
@@ -309,12 +316,12 @@ export default function DynamicForm() {
                     .map((field) => (
                       <td
                         key={field.name}
-                        className="py-2 px-4 border-b border-gray-200 text-sm text-gray-700"
+                        className="py-2 px-2 sm:px-4 border-b border-gray-200 text-gray-700"
                       >
                         &nbsp;
                       </td>
                     ))}
-                  <td className="py-2 px-4 border-b border-gray-200 text-sm text-gray-700"></td>
+                  <td className="py-2 px-2 sm:px-4 border-b border-gray-200 text-gray-700"></td>
                 </tr>
               ))}
             </tbody>
@@ -323,9 +330,9 @@ export default function DynamicForm() {
 
         {/* if user has more than 5 */}
         {existingUsers.length > 5 && (
-          <div className="text-center justify-center items-center">
+          <div className="text-center justify-center items-center text-xs sm:text-sm">
             <button
-              className="bg-purple-400 rounded-l-lg px-4 py-2 disabled:text-gray-500 disabled:bg-purple-200"
+              className="bg-purple-400 rounded-l-lg px-2 sm:px-4 py-1 sm:py-2 disabled:text-gray-500 disabled:bg-purple-200"
               onClick={() => setSelectedPage(selectedpage - 1)}
               disabled={selectedpage == 0}
             >
@@ -345,7 +352,7 @@ export default function DynamicForm() {
               </span>
             ))}
             <button
-              className="bg-purple-400 rounded-r-lg px-4 py-2 disabled:text-gray-500 disabled:bg-purple-200"
+              className="bg-purple-400 rounded-r-lg px-2 sm:px-4 py-1 sm:py-2 disabled:text-gray-500 disabled:bg-purple-200"
               onClick={() => setSelectedPage(selectedpage + 1)}
               disabled={selectedpage == Math.ceil(existingUsers.length / 5) - 1}
             >
@@ -353,7 +360,6 @@ export default function DynamicForm() {
             </button>
           </div>
         )}
-
       </div>
     </div>
   );
